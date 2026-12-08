@@ -1,0 +1,56 @@
+0x0001	Vehicle identification request
+0x0004	Vehicle announcement message/vehicle identification response message
+0x0005	Routing activation request
+0x0006	Routing activation response
+0x8001	Diagnostic message Request   Read Data By Identifier                0xf189 (vehicleManufacturerECUSoftwareVersionNumberDataIdentifier)
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Read Data By Identifier                0xf189 (vehicleManufacturerECUSoftwareVersionNumberDataIdentifier)   71 6e 78 2d 64 69 61 67 20 31 2e 30
+0x8001	Diagnostic message Request   Read Data By Identifier                0x0104
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Read Data By Identifier                0x0104   51 4e 58 20 38 2e 30 2e 30 20 20 20 20 20 20 20
+0x8001	Diagnostic message Request   Read Data By Identifier                0x0100
+0x8002,0x8001	Diagnostic message ACK / Diagnostic message Reply     Read Data By Identifier                0x0100   00 00 00 2d
+0x8001	Diagnostic message Request   Read Data By Identifier                0x0101
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Read Data By Identifier                0x0101   00 00 03 62
+0x8001	Diagnostic message Request   Read Data By Identifier                0x0102
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Read Data By Identifier                0x0102   00 13
+0x8001	Diagnostic message Request   Read Data By Identifier                0x0103
+0x8002,0x8001	Diagnostic message ACK / Diagnostic message Reply     Read Data By Identifier                0x0103   00
+0x8001	Diagnostic message Request   Read Data By Identifier                0x0110
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Read Data By Identifier                0x0110   01
+0x8001	Diagnostic message Request   Read DTC Information                   Report DTC by Status Mask    0xff
+0x8002,0x8001	Diagnostic message ACK / Diagnostic message Reply     Read DTC Information                   Report DTC by Status Mask    0x2f
+0x8001	Diagnostic message Request   Read DTC Information                   Report DTC by Status Mask    0xff
+0x8002,0x8001	Diagnostic message ACK / Diagnostic message Reply     Read DTC Information                   Report DTC by Status Mask    0x2f 0x9a0011:0x2f
+0x8001	Diagnostic message Request   Diagnostic Session Control             Extended Diagnostic Session
+0x8002,0x8001	Diagnostic message ACK / Diagnostic message Reply     Diagnostic Session Control             Extended Diagnostic Session   P2-default:   50ms  P2-enhanced:  5000ms
+0x8001	Diagnostic message Request   ECU Reset                              Soft Reset
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Error                                  ECU Reset (NRC: Security Access Denied)
+0x8001	Diagnostic message Request   Security Access                        Request Seed (0x01)
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Security Access                        Request Seed (0x01)   bf 17 d3 a7
+0x8001	Diagnostic message Request   Security Access                        Send Key (0x02)   95 a2 a3 72
+0x8002,0x8001	Diagnostic message ACK / Diagnostic message Reply     Security Access                        Send Key (0x02)
+0x8001	Diagnostic message Request   ECU Reset                              Soft Reset
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     ECU Reset                              Soft Reset
+0x8001	Diagnostic message Request   Read Data By Identifier                0x0110
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Read Data By Identifier                0x0110   01
+0x8001	Diagnostic message Request   Read Data By Identifier                0x0111
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Read Data By Identifier                0x0111   00 02
+0x8001	Diagnostic message Request   Read DTC Information                   Report DTC by Status Mask    0xff
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Read DTC Information                   Report DTC by Status Mask    0x2f 0x9a0011:0x2e
+0x8001	Diagnostic message Request   Routine Control                        Start routine 0x0201
+0x8002	Diagnostic message ACK
+0x8001	Diagnostic message Reply     Routine Control                        Start routine 0x0201   0x0
+0x8001	Diagnostic message Request   Clear Diagnostic Information        
+0x8002,0x8001	Diagnostic message ACK / Diagnostic message Reply     Clear Diagnostic Information        
+0x8001	Diagnostic message Request   Read DTC Information                   Report DTC by Status Mask    0xff
+0x8002,0x8001	Diagnostic message ACK / Diagnostic message Reply     Read DTC Information                   Report DTC by Status Mask    0x2f
