@@ -4,7 +4,7 @@
 - **Elevator pitch:** Vehicle diagnostics for QNX ECUs: a UDS-over-DoIP server that turns a crashed process into a fault code in under a millisecond, checked by the industry's standard tools.
 - **Category:** Automotive & Mobility
 - **Repository:** https://github.com/23092-ctrl/qnx-diag
-- **Video:** `<VIDEO_URL>`
+- **Video:** https://youtu.be/ChsJALdolNw
 - **Built with:** qnx, c, uds, doip, python, wireshark, qemu
 
 ---

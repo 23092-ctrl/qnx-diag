@@ -8,6 +8,8 @@ fault, with the same standard tools it uses on any car.
 
 Built for the QNX Global Hackathon 2026, category **Automotive & Mobility**.
 
+**Demo video (2 min):** https://youtu.be/ChsJALdolNw
+
 ## The problem
 
 Every ECU in a vehicle must answer diagnostic testers: on the production line, in the workshop,
