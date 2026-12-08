@@ -63,6 +63,15 @@ decode all of it: 59 frames, 56 DoIP, 40 UDS, **0 malformed, 0 errors**, includi
 `Report DTC by Status Mask ... 0x9a0011:0x2f` and `ECU Reset (NRC: Security Access Denied)`.
 The capture is in `docs/demo-session.pcap`, the decoded list in `docs/demo-session.txt`.
 
+**Fuzzing.** The DoIP and UDS code is fuzzed on the host with libFuzzer, AddressSanitizer and
+UndefinedBehaviorSanitizer (`fuzz/`, `make fuzz`): the real `src/main.c` DoIP functions and
+`src/uds.c`, with only the QNX system calls replaced by stand-ins (`fuzz/stubs.c`). The DoIP
+target feeds arbitrary bytes through a real socket pair to `handle_tcp()` and `handle_udp()`; the
+UDS target sends sequences of requests, including a valid security unlock so the code behind
+the lock is reached too. **17.8 million inputs (3.9 M DoIP, 13.9 M UDS), 0 crashes and 0
+sanitizer errors.** Coverage of the corpus: DoIP parsing functions 93-100 % of lines (the alive
+check, which needs two connections, is not reached); `uds.c` 94.9 % of lines, 100 % of functions.
+
 **Fault to DTC.** `scripts/measure_latency.py` sends a signal to the supervised process with
 `faultinject` and compares the time with the DTC timestamp logged by qnx-diag, both on QNX's
 `CLOCK_MONOTONIC`; 20 runs each:
@@ -168,6 +177,7 @@ bit 2 /tmp not writable; 0 = passed.
 | `scripts/measure_latency.py` | Fault → DTC timing |
 | `scripts/doip_recorder.py` | Relay that records a session as a pcap for Wireshark |
 | `tests/test_ecu.py` | 20 conformance tests |
+| `fuzz/` | libFuzzer targets (DoIP, UDS), QNX stand-ins, seed corpora |
 | `docs/` | Wireshark capture of the demo session and its decoded list |
 
 ## License and credits

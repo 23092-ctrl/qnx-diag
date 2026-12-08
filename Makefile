@@ -20,3 +20,15 @@ $(OUT):
 
 clean:
 	rm -rf $(OUT)
+
+# Fuzzing on the host (Linux, clang): the real DoIP and UDS code with QNX stand-ins (fuzz/stubs.c),
+# under AddressSanitizer and UndefinedBehaviorSanitizer. make fuzz; then e.g.
+#   build/fuzz_doip -max_total_time=600 fuzz/corpus/doip
+FUZZ_CC = clang -g -O1 -std=c11 -D_GNU_SOURCE -Ifuzz/include -Isrc \
+	-fsanitize=fuzzer,address,undefined -fno-sanitize-recover=all
+
+fuzz: | $(OUT)
+	$(FUZZ_CC) -o $(OUT)/fuzz_doip fuzz/fuzz_doip.c src/uds.c fuzz/stubs.c
+	$(FUZZ_CC) -o $(OUT)/fuzz_uds fuzz/fuzz_uds.c src/uds.c fuzz/stubs.c
+
+.PHONY: all clean fuzz
