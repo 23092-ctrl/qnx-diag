@@ -10,6 +10,9 @@ Built for the QNX Global Hackathon 2026, category **Automotive & Mobility**.
 
 **Demo video (2 min):** https://youtu.be/ChsJALdolNw
 
+**Codelab (45 min):** [know within a millisecond that a process died](codelab/README.md): the death
+notification at the heart of this project, step by step, with its QNX 8 trap and measurements.
+
 ## The problem
 
 Every ECU in a vehicle must answer diagnostic testers: on the production line, in the workshop,
@@ -174,6 +177,7 @@ bit 2 /tmp not writable; 0 = passed.
 | `src/faultinject.c` | Sends a signal by process name and prints the time (for latency) |
 | `scripts/run-qemu.sh`, `scripts/start-ecu.sh` | QNX VM with DoIP forwarded; deploy and start the ECU |
 | `scripts/demo_tester.py` | Workshop session with doipclient and udsoncan |
+| `codelab/` | Codelab: know within a millisecond that a process died (tested on QNX 8.0) |
 | `scripts/measure_latency.py` | Fault → DTC timing |
 | `scripts/doip_recorder.py` | Relay that records a session as a pcap for Wireshark |
 | `tests/test_ecu.py` | 20 conformance tests |
